@@ -1,0 +1,83 @@
+.why-hire { position: relative; overflow: hidden; }
+
+.whm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.whm-card {
+  padding: 32px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  animation: fadeInUp 0.5s ease both;
+  border-top: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+.whm-card:hover {
+  border-top-color: var(--whm-color) !important;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.3), 0 0 20px color-mix(in srgb, var(--whm-color) 20%, transparent);
+}
+
+.whm-icon-wrap {
+  position: relative;
+  width: 64px; height: 64px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.whm-icon {
+  font-size: 2rem;
+  width: 64px; height: 64px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+.whm-card:hover .whm-icon {
+  background: color-mix(in srgb, var(--whm-color) 15%, transparent);
+  border-color: color-mix(in srgb, var(--whm-color) 40%, transparent);
+  transform: scale(1.1) rotate(-5deg);
+}
+.whm-icon-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: 20px;
+  background: radial-gradient(circle, var(--whm-color), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.whm-card:hover .whm-icon-glow { opacity: 0.15; }
+
+.whm-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.whm-desc {
+  font-size: 0.85rem;
+  color: var(--subtext);
+  line-height: 1.6;
+}
+.whm-accent {
+  position: absolute;
+  bottom: -20px; right: -20px;
+  width: 80px; height: 80px;
+  background: radial-gradient(circle, var(--whm-color), transparent 70%);
+  opacity: 0.05;
+  border-radius: 50%;
+}
+
+@media (max-width: 900px) { .whm-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 500px) { .whm-grid { grid-template-columns: 1fr; } }

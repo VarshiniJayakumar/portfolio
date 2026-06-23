@@ -1,0 +1,137 @@
+.about { position: relative; overflow: hidden; }
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+/* Bio card */
+.about__bio-card {
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Avatar */
+.about__avatar {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+}
+.avatar-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  animation: rotate 6s linear infinite;
+}
+.avatar-inner {
+  position: relative;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(139,92,246,0.3), rgba(59,130,246,0.3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+  z-index: 1;
+  border: 3px solid var(--bg);
+}
+.avatar-status {
+  position: absolute;
+  bottom: 2px; right: 2px;
+  background: var(--bg);
+  border-radius: 50%;
+  padding: 2px;
+  z-index: 2;
+}
+
+.about__bio-text p {
+  color: var(--subtext);
+  line-height: 1.75;
+  font-size: 0.93rem;
+  margin-bottom: 12px;
+}
+.about__bio-text p:last-child { margin-bottom: 0; }
+.highlight {
+  color: #a78bfa;
+  font-weight: 600;
+}
+
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 20px;
+}
+.stat-item {
+  text-align: center;
+}
+.stat-val {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-label {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--subtext);
+  margin-top: 2px;
+}
+
+/* Competencies */
+.about__competencies { display: flex; flex-direction: column; gap: 16px; }
+.comp-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.comp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.comp-card {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: default;
+  animation: fadeInUp 0.5s ease both;
+}
+.comp-card:hover {
+  background: rgba(139,92,246,0.1);
+}
+.comp-icon { font-size: 1.5rem; flex-shrink: 0; }
+.comp-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 2px;
+}
+.comp-sub {
+  font-size: 0.72rem;
+  color: var(--subtext);
+}
+
+@media (max-width: 900px) {
+  .about__grid { grid-template-columns: 1fr; }
+  .comp-grid   { grid-template-columns: 1fr; }
+  .about__stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .about__bio-card { padding: 24px; }
+}

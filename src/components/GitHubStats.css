@@ -1,0 +1,99 @@
+.github-stats { position: relative; overflow: hidden; }
+
+.gh-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.gh-stat-card {
+  padding: 24px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: default;
+}
+.gh-stat-icon { font-size: 1.6rem; }
+.gh-stat-val {
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gh-stat-label { font-size: 0.78rem; color: var(--subtext); }
+
+.gh-lower {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+}
+.gh-card-heading {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--subtext);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+/* Contrib grid */
+.gh-contrib-card { padding: 24px; }
+.contrib-grid {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 3px;
+  margin-bottom: 10px;
+}
+.contrib-cell {
+  aspect-ratio: 1;
+  border-radius: 2px;
+}
+.contrib-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: flex-end;
+}
+.cl-label { font-size: 0.65rem; color: var(--subtext); }
+
+/* Languages */
+.gh-lang-card { padding: 24px; }
+.lang-pie { display: flex; flex-direction: column; gap: 16px; }
+.lang-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.lang-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.lang-name { font-size: 0.85rem; color: #fff; font-weight: 500; flex: 1; }
+.lang-pct  { font-size: 0.78rem; color: var(--subtext); }
+.lang-bar {
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.lang-fill {
+  height: 100%;
+  width: var(--w);
+  background: var(--c);
+  border-radius: 3px;
+  transition: width 1.2s ease;
+}
+
+@media (max-width: 900px) {
+  .gh-stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .gh-lower     { grid-template-columns: 1fr; }
+}
+@media (max-width: 500px) {
+  .gh-stat-grid { grid-template-columns: 1fr 1fr; }
+  .contrib-grid { grid-template-columns: repeat(10, 1fr); }
+}
